@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@font-face {
+  font-family: Inter;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: #f6f8fa;
+  color: #526174;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #0d9488;
+  outline-offset: 2px;
+}
+.wrap {
+  width: min(1140px, 92%);
+  margin: auto;
+}
+.panel {
+  @apply rounded-2xl bg-white border border-slate-200 shadow-[0_2px_4px_#142f4305];
+}
+h2,
+label {
+  @apply text-lg font-semibold text-slate-900 tracking-[-.025em];
+}
+.link {
+  @apply text-teal-700 hover:text-teal-900 hover:underline;
+}
+.guide {
+  background-image: url(/skyline.svg);
+  background-position: bottom;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+  color: #385e5b;
+}
+.guide strong {
+  color: #123b38;
+}
+.btn {
+  @apply inline-flex items-center justify-center gap-2 font-semibold text-sm text-slate-700 border border-slate-300 rounded-lg px-4 h-11 enabled:hover:bg-slate-50;
+}
+.primary {
+  @apply bg-teal-700 border-teal-700 text-white enabled:hover:bg-teal-800 px-5;
+}
+.export {
+  @apply h-10 text-[13px] px-3;
+}
+.badge {
+  @apply inline-flex items-center gap-1 rounded-full py-1 px-2.5 font-medium text-xs;
+}
+td,
+th {
+  @apply px-3 py-3 border-t border-slate-200;
+}
+th {
+  @apply font-medium text-slate-600;
+}
+td:first-child,
+th:first-child {
+  padding-left: 24px;
+}
+td:last-child,
+th:last-child {
+  padding-right: 24px;
+}
+@media (max-width: 899px) {
+  .guide {
+    padding: 18px;
+    background-size: 46% auto;
+    background-position: right bottom;
+  }
+}
+@media (max-width: 520px) {
+  .guide {
+    background-size: 42% auto;
+  }
+  .btn {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  label {
+    font-size: 16px;
+  }
+  .wrap {
+    width: 94%;
+  }
+}
+@media (max-width: 700px) {
+  .responsive,
+  .responsive tbody {
+    display: block;
+  }
+  .responsive thead {
+    @apply sr-only;
+  }
+  .responsive tr:not(.errors) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .responsive td {
+    display: block;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    min-width: 0;
+  }
+  .responsive .identifier code {
+    min-width: 0;
+    font-weight: 600;
+  }
+  .responsive td[data-title] {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: right;
+    grid-column: 1/-1;
+  }
+  .responsive td[data-title]::before {
+    content: attr(data-title);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .responsive .errors {
+    display: block;
+  }
+  .responsive .errors td {
+    padding: 12px 16px;
+  }
+}
